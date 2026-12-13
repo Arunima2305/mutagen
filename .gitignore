@@ -1,0 +1,37 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test / coverage artefacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.junit.xml
+
+# MutaGen local state: LLM reply cache and run database
+.mutagen/
+*.sqlite
+*.sqlite-journal
+
+# Evaluation libraries, cloned by `make targets` (scripts/fetch_targets.py)
+targets/
+
+# Evaluation output: keep only the published runs cited in the README
+results/*/
+!results/README.md
+!results/gemini-v1/
+!results/baseline-v1/
+
+# Secrets and editor/OS files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

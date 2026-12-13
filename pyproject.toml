@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mutagen-tests"
+version = "0.1.0"
+description = "LLM-written pytest tests, kept only when they kill mutants"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "pytest>=7.4",
+  "coverage>=7.4",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.scripts]
+mutagen = "mutagen.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mutagen*"]
+
+[tool.setuptools.package-data]
+mutagen = ["_plugin/*.py", "prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs real pytest subprocesses (seconds each)"]
